@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>许杰 | Personal Website</title>
+  <style>
+    :root {
+      --bg: #f6efe3;
+      --paper: #fbf6ed;
+      --card: rgba(255,255,255,0.46);
+      --line: rgba(64, 52, 39, 0.14);
+      --text: #1e1a16;
+      --muted: #6f6357;
+      --accent: #2d6a54;
+      --accent-soft: #e3efe8;
+      --shadow: 0 18px 50px rgba(59, 46, 31, 0.08);
+      --radius: 24px;
+      --max: 1240px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.72), transparent 34%),
+        radial-gradient(circle at 85% 12%, rgba(232,219,196,0.68), transparent 22%),
+        linear-gradient(180deg, #f7f1e7 0%, #f2e9dc 100%);
+      color: var(--text);
+      line-height: 1.55;
+      letter-spacing: -0.01em;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.12;
+      background-image:
+        linear-gradient(rgba(70,55,38,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(70,55,38,0.05) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mix-blend-mode: multiply;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page {
+      width: min(calc(100% - 40px), var(--max));
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0 10px;
+      color: var(--muted);
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .topbar nav {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .topbar nav a {
+      position: relative;
+    }
+
+    .topbar nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 100%;
+      height: 1px;
+      background: var(--text);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .25s ease;
+    }
+
+    .topbar nav a:hover::after { transform: scaleX(1); }
+
+    section {
+      padding: 30px 0;
+    }
+
+    .hero {
+      padding: 36px 0 18px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.9fr;
+      gap: 28px;
+      align-items: end;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.35);
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(45,106,84,0.12);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(58px, 10vw, 118px);
+      line-height: 0.92;
+      letter-spacing: -0.05em;
+      font-weight: 500;
+    }
+
+    .hero-role {
+      margin-top: 18px;
+      font-size: clamp(20px, 2.4vw, 30px);
+      color: var(--muted);
+      letter-spacing: -0.03em;
+    }
+
+    .hero-lead {
+      margin: 28px 0 0;
+      max-width: 720px;
+      font-size: clamp(20px, 2.2vw, 30px);
+      line-height: 1.34;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .meta-card {
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.44);
+      backdrop-filter: blur(8px);
+    }
+
+    .meta-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .meta-value {
+      font-size: clamp(20px, 3vw, 34px);
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-side {
+      background: linear-gradient(180deg, rgba(255,255,255,0.56), rgba(255,255,255,0.26));
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      min-height: 100%;
+    }
+
+    .hero-side::before {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      right: -70px;
+      top: -80px;
+      border-radius: 50%;
+      background: rgba(45,106,84,0.09);
+    }
+
+    .hero-side::after {
+      content: "";
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      left: -34px;
+      bottom: -28px;
+      border-radius: 50%;
+      background: rgba(123, 92, 57, 0.08);
+    }
+
+    .stat-stack {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 18px;
+    }
+
+    .stat-item {
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(64,52,39,0.12);
+    }
+
+    .stat-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .stat-number {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(38px, 5vw, 62px);
+      line-height: 0.95;
+      letter-spacing: -0.06em;
+      margin-bottom: 8px;
+    }
+
+    .stat-text {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 270px;
+    }
+
+    .cta-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-top: 22px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 0 22px;
+      border-radius: 999px;
+      background: var(--text);
+      color: #f8f2ea;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      transition: transform .2s ease, box-shadow .2s ease;
+      box-shadow: 0 12px 28px rgba(32,25,17,0.14);
+    }
+
+    .cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(32,25,17,0.18);
+    }
+
+    .hero-note {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 180px;
+      text-align: right;
+    }
+
+    .proof-strip {
+      padding: 18px 0 28px;
+    }
+
+    .proof-panel {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 18px 0;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+      align-items: center;
+    }
+
+    .proof-chip {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-height: 72px;
+      padding: 8px 10px;
+      justify-content: center;
+    }
+
+    .proof-chip strong {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .proof-chip span {
+      font-size: 18px;
+      letter-spacing: -0.03em;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 24px;
+      align-items: start;
+      margin-bottom: 26px;
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      padding-top: 10px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(34px, 5vw, 64px);
+      line-height: 0.98;
+      letter-spacing: -0.05em;
+      font-weight: 500;
+    }
+
+    .section-copy {
+      margin-top: 12px;
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr 0.95fr;
+      gap: 18px;
+    }
+
+    .work-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.58), rgba(255,255,255,0.32));
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      min-height: 100%;
+    }
+
+    .work-card.featured {
+      padding: 34px;
+    }
+
+    .card-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(45,106,84,0.08);
+      color: var(--accent);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 18px;
+    }
+
+    .work-title {
+      font-size: clamp(28px, 3vw, 42px);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      margin: 0 0 14px;
+    }
+
+    .work-desc {
+      font-size: 17px;
+      color: var(--muted);
+      margin: 0 0 24px;
+    }
+
+    .metric-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(64,52,39,0.12);
+    }
+
+    .metric-row span {
+      color: var(--muted);
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .metric-row strong {
+      font-size: clamp(22px, 2.4vw, 34px);
+      letter-spacing: -0.04em;
+      font-weight: 600;
+    }
+
+    .experience-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .xp-item {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 22px;
+      padding: 22px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .xp-item:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .xp-date {
+      color: var(--muted);
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding-top: 4px;
+    }
+
+    .xp-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: start;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .xp-title h3 {
+      margin: 0;
+      font-size: clamp(24px, 2.8vw, 36px);
+      letter-spacing: -0.04em;
+      font-weight: 600;
+      line-height: 1.05;
+    }
+
+    .xp-title span {
+      color: var(--muted);
+      font-size: 16px;
+      padding-top: 6px;
+    }
+
+    .xp-copy {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .xp-bullets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .xp-bullets b {
+      font-weight: 600;
+    }
+
+    .chip {
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--text);
+      background: rgba(255,255,255,0.42);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .about-card,
+    .contact-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.56), rgba(255,255,255,0.3));
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .about-text {
+      font-size: 19px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .about-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .about-list div {
+      padding-top: 14px;
+      border-top: 1px solid rgba(64,52,39,0.12);
+    }
+
+    .about-list strong {
+      display: block;
+      font-size: 14px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 6px;
+    }
+
+    .about-list span {
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .contact-kicker {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .contact-title {
+      margin: 0 0 16px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(34px, 4vw, 56px);
+      line-height: 0.98;
+      letter-spacing: -0.05em;
+      font-weight: 500;
+    }
+
+    .contact-text {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 520px;
+      margin-bottom: 22px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .contact-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 0;
+      border-top: 1px solid rgba(64,52,39,0.12);
+      align-items: baseline;
+      flex-wrap: wrap;
+    }
+
+    .contact-line strong {
+      font-size: 13px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .contact-line a,
+    .contact-line span {
+      font-size: 19px;
+      letter-spacing: -0.02em;
+    }
+
+    footer {
+      padding: 28px 0 36px;
+      color: var(--muted);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid,
+      .work-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .proof-panel {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .section-head,
+      .xp-item {
+        grid-template-columns: 1fr;
+      }
+
+      .xp-item {
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .page {
+        width: min(calc(100% - 24px), var(--max));
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .topbar nav {
+        gap: 14px;
+      }
+
+      .hero-meta {
+        grid-template-columns: 1fr;
+      }
+
+      .proof-panel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero-note {
+        text-align: left;
+        max-width: none;
+      }
+
+      .cta-wrap {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .proof-chip span {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div>Xu Jie / Personal Website</div>
+      <nav>
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero" id="top">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Education · Content · Growth</div>
+          <h1>许杰</h1>
+          <div class="hero-role">新媒体运营负责人 / 教育行业增长型内容操盘手</div>
+          <p class="hero-lead">
+            擅长从0到1搭建教育新媒体矩阵，把本地内容影响力、社群引流与业务转化连成一条增长闭环。
+          </p>
+
+          <div class="hero-meta">
+            <div class="meta-card">
+              <div class="meta-label">Proof 01</div>
+              <div class="meta-value">4.3万+</div>
+            </div>
+            <div class="meta-card">
+              <div class="meta-label">Proof 02</div>
+              <div class="meta-value">1万+</div>
+            </div>
+            <div class="meta-card">
+              <div class="meta-label">Proof 03</div>
+              <div class="meta-value">116万+</div>
+            </div>
+            <div class="meta-card">
+              <div class="meta-label">Proof 04</div>
+              <div class="meta-value">1000万+</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-side">
+          <div class="stat-stack">
+            <div class="stat-item">
+              <div class="stat-number">300万</div>
+              <div class="stat-text">25财年品牌与升学板块累计订单金额，转化率同比增长100%。</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">9场</div>
+              <div class="stat-text">主导组织专题探校直播，联动5所公办校及民办校，扩大本地品牌影响力。</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">A</div>
+              <div class="stat-text">连续两个绩效考核年度获得A，获FY25财年优秀线上运营奖。</div>
+            </div>
+          </div>
+
+          <div class="cta-wrap">
+            <a class="cta" href="#contact">联系我，聊岗位或合作</a>
+            <div class="hero-note">适用于求职介绍、业务合作、教育内容增长项目对接。</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="proof-strip">
+      <div class="proof-panel">
+        <div class="proof-chip">
+          <strong>Current</strong>
+          <span>新东方无锡学校素质智学部</span>
+        </div>
+        <div class="proof-chip">
+          <strong>Focus</strong>
+          <span>新媒体矩阵搭建与转化运营</span>
+        </div>
+        <div class="proof-chip">
+          <strong>Platforms</strong>
+          <span>视频号 / 抖音 / 小红书 / 公众号</span>
+        </div>
+        <div class="proof-chip">
+          <strong>Award</strong>
+          <span>FY25财年优秀线上运营奖</span>
+        </div>
+        <div class="proof-chip">
+          <strong>Performance</strong>
+          <span>连续两年绩效A</span>
+        </div>
+        <div class="proof-chip">
+          <strong>Certificates</strong>
+          <span>小红书 / 巨量引擎官方认证</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="section-head">
+        <div class="section-kicker">Featured Results</div>
+        <div>
+          <h2 class="section-title">把内容、场景与转化做成真正能落地的增长结果。</h2>
+          <div class="section-copy">
+            核心优势不只是产出内容，而是围绕教育业务搭建账号矩阵、设计引流链路、联动社群与顾问端，最终把曝光沉淀成高质量线索和订单。
+          </div>
+        </div>
+      </div>
+
+      <div class="work-grid">
+        <article class="work-card featured">
+          <div class="card-tag">Selected Work 01</div>
+          <h3 class="work-title">从0到1搭建无锡本地教育新媒体矩阵</h3>
+          <p class="work-desc">
+            自2023年起负责素质智学部新媒体运营，完成品牌号与升学号矩阵搭建，覆盖视频号、抖音、小红书与公众号，打造“无锡杰哥讲升学”“小圆姐姐小升初”等本地IP。
+          </p>
+          <div class="metric-list">
+            <div class="metric-row">
+              <span>Matrix Setup</span>
+              <strong>7个账号</strong>
+            </div>
+            <div class="metric-row">
+              <span>Fan Growth</span>
+              <strong>4.3万+</strong>
+            </div>
+            <div class="metric-row">
+              <span>Lead Capture</span>
+              <strong>1万+</strong>
+            </div>
+            <div class="metric-row">
+              <span>Order Value</span>
+              <strong>116万+</strong>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <div class="card-tag">Selected Work 02</div>
+          <h3 class="work-title">爆款内容与直播专题策划</h3>
+          <p class="work-desc">
+            主导直播内容规划、视频拍摄剪辑与热点内容输出，在升学关键节点同步赋能社群与顾问团队，提高家长沟通效率与线索转化效率。
+          </p>
+          <div class="metric-list">
+            <div class="metric-row">
+              <span>Video Account</span>
+              <strong>1000万+ 播放</strong>
+            </div>
+            <div class="metric-row">
+              <span>Douyin</span>
+              <strong>100万+ 播放</strong>
+            </div>
+            <div class="metric-row">
+              <span>Single Work</span>
+              <strong>涨粉3000+</strong>
+            </div>
+            <div class="metric-row">
+              <span>Lead per Work</span>
+              <strong>引流200+</strong>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <div class="card-tag">Selected Work 03</div>
+          <h3 class="work-title">公私域联动与本地教育合作拓展</h3>
+          <p class="work-desc">
+            通过探校合作、专题直播、白皮书裂变与社群拼团等方式，打通公域流量到私域转化路径，持续放大本地品牌影响力与成交效率。
+          </p>
+          <div class="metric-list">
+            <div class="metric-row">
+              <span>School Partners</span>
+              <strong>5所</strong>
+            </div>
+            <div class="metric-row">
+              <span>Campus Livestreams</span>
+              <strong>9场</strong>
+            </div>
+            <div class="metric-row">
+              <span>Total Exposure</span>
+              <strong>10万+</strong>
+            </div>
+            <div class="metric-row">
+              <span>FY25 Orders</span>
+              <strong>300万</strong>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="section-head">
+        <div class="section-kicker">Experience</div>
+        <div>
+          <h2 class="section-title">从市场、社群到新媒体，逐步形成完整的增长视角。</h2>
+          <div class="section-copy">
+            工作经历覆盖市场推广、社群运营、销售转化和新媒体操盘，既能看内容，也能看业务，更能推进团队协同与标准化执行。
+          </div>
+        </div>
+      </div>
+
+      <div class="experience-list">
+        <article class="xp-item">
+          <div class="xp-date">2023.03 — 至今</div>
+          <div>
+            <div class="xp-title">
+              <h3>新媒体运营</h3>
+              <span>无锡新东方素质智学部</span>
+            </div>
+            <div class="xp-copy">
+              负责素质智学部新媒体全面运营，包括账号搭建、内容规划、矩阵增长、团队管理与专业赋能，对业务新媒体指标达成负责。
+            </div>
+            <div class="xp-bullets">
+              <div class="chip"><b>方向：</b>矩阵搭建</div>
+              <div class="chip"><b>方向：</b>直播与短视频</div>
+              <div class="chip"><b>方向：</b>引流转化</div>
+              <div class="chip"><b>方向：</b>团队管理</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="xp-item">
+          <div class="xp-date">2022.05 — 2023.03</div>
+          <div>
+            <div class="xp-title">
+              <h3>社群运营</h3>
+              <span>无锡新东方素质智学部</span>
+            </div>
+            <div class="xp-copy">
+              负责小低年级社群运营，通过活动策划、文案海报、多部门联动和数据分析升级，打造高粘性、高质量社群。
+            </div>
+            <div class="xp-bullets">
+              <div class="chip"><b>擅长：</b>社群活跃</div>
+              <div class="chip"><b>擅长：</b>活动策划</div>
+              <div class="chip"><b>擅长：</b>数据复盘</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="xp-item">
+          <div class="xp-date">2020.04 — 2022.08</div>
+          <div>
+            <div class="xp-title">
+              <h3>市场运营</h3>
+              <span>无锡新东方素质智学部</span>
+            </div>
+            <div class="xp-copy">
+              负责无锡城南区域四家校区市场推广与品牌建设，基于市场调研和竞对分析制定差异化营销策略，服务区域增长目标。
+            </div>
+            <div class="xp-bullets">
+              <div class="chip"><b>覆盖：</b>4家校区</div>
+              <div class="chip"><b>能力：</b>竞对分析</div>
+              <div class="chip"><b>能力：</b>品牌推广</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="xp-item">
+          <div class="xp-date">2018.07 — 2020.03</div>
+          <div>
+            <div class="xp-title">
+              <h3>课程顾问</h3>
+              <span>无锡精锐教育</span>
+            </div>
+            <div class="xp-copy">
+              负责小学、初中、高中1V1全学段课程销售与家长维护，积累了面向家长沟通、需求判断和转化推进的一线经验。
+            </div>
+            <div class="xp-bullets">
+              <div class="chip"><b>覆盖：</b>K12全学段</div>
+              <div class="chip"><b>能力：</b>销售转化</div>
+              <div class="chip"><b>能力：</b>家长沟通</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-head">
+        <div class="section-kicker">About</div>
+        <div>
+          <h2 class="section-title">能做内容，更懂业务，也能把团队带起来。</h2>
+          <div class="section-copy">
+            以教育行业为核心场景，长期专注本地化内容增长、公私域联动运营与团队流程标准化。既能独立完成从策划到落地的执行闭环，也能站在业务目标视角做长期增长设计。
+          </div>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <p class="about-text">
+            我毕业于无锡科技职业学院市场营销专业，拥有市场、社群、新媒体多岗位复合经历。过去几年里，我持续沉淀账号运营、直播SOP、内容方法论与团队赋能框架，擅长在教育业务里把“内容声量”转化成“业务成果”。
+          </p>
+          <div class="about-list">
+            <div>
+              <strong>核心能力</strong>
+              <span>矩阵搭建 / 内容策划 / 公私域转化 / 直播运营 / 数据复盘 / 团队SOP</span>
+            </div>
+            <div>
+              <strong>教育背景</strong>
+              <span>无锡科技职业学院 · 市场营销 · 大专</span>
+            </div>
+            <div>
+              <strong>培训与认证</strong>
+              <span>扬帆计划学员 / 小红书营销人才职业能力证书 / 巨量引擎短视频运营营销师 / 家庭教育指导师</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-card">
+          <p class="about-text">
+            我特别看重三件事：第一，增长要能被验证；第二，内容要贴近本地用户真实需求；第三，团队能力要能够被复制。正因为如此，我会把每一次活动、直播和内容项目都做成可复用的方法资产。
+          </p>
+          <div class="about-list">
+            <div>
+              <strong>方法偏好</strong>
+              <span>先理解用户，再设计内容，再搭建引流和转化路径</span>
+            </div>
+            <div>
+              <strong>工作风格</strong>
+              <span>结果导向，执行扎实，重视复盘与迭代</span>
+            </div>
+            <div>
+              <strong>职业方向</strong>
+              <span>新媒体主管 / 增长运营 / 教育内容业务负责人</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-kicker">Contact</div>
+          <h2 class="contact-title">期待连接下一次增长机会。</h2>
+          <div class="contact-text">
+            适合求职沟通、教育业务合作、本地内容增长项目对接，也欢迎交流新媒体矩阵搭建、直播转化和社群运营相关话题。
+          </div>
+          <div class="contact-list">
+            <div class="contact-line">
+              <strong>Phone</strong>
+              <a href="tel:18851566098">188 5156 6098</a>
+            </div>
+            <div class="contact-line">
+              <strong>Email</strong>
+              <a href="mailto:xujie388@xdf.cn">xujie388@xdf.cn</a>
+            </div>
+            <div class="contact-line">
+              <strong>Location</strong>
+              <span>江苏 / 教育新媒体与本地增长方向</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-kicker">Open To</div>
+          <h2 class="contact-title">岗位、项目、合作，都可以聊。</h2>
+          <div class="contact-text">
+            我希望进入更具增长空间的平台，继续放大自己在教育行业内容增长、公私域运营和团队管理方面的能力，也愿意参与区域教育品牌、本地IP与线索转化类项目合作。
+          </div>
+          <div class="xp-bullets">
+            <div class="chip">新媒体主管</div>
+            <div class="chip">增长运营</div>
+            <div class="chip">教育内容</div>
+            <div class="chip">直播与短视频</div>
+            <div class="chip">社群转化</div>
+            <div class="chip">本地品牌合作</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© Xu Jie</span>
+      <span>Built as a warm editorial personal homepage</span>
+    </footer>
+  </div>
+</body>
+</html>
